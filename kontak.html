@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CendolKu — Kontak</title>
+  <meta name="description"
+    content="Hubungi CendolKu — lokasi, WhatsApp, email, dan jam operasional toko kami di Klungkung, Bali." />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Satisfy&display=swap"
+    rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- ============  NAVBAR  ============ -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        Jungut<span>Fresh<span>Cendol</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html" data-page="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html" data-page="menu.html">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html" data-page="about.html">Tentang Kami</a></li>
+          <li class="nav-item"><a class="nav-link active" href="kontak.html" data-page="kontak.html">Kontak</a></li>
+          <li class="nav-item">
+            <a class="nav-link cart-btn" href="cart.html">
+              <i class="bi bi-bag-heart-fill"></i> Keranjang
+              <span class="cart-badge ms-1" id="cart-count">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+     PAGE — KONTAK
+============================================================ -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5 fade-in">
+        <h1 class="section-title">Hubungi <span>Kami</span></h1>
+        <div class="divider-leaf mx-auto"></div>
+        <p class="text-muted">Ada pertanyaan? Kami dengan senang hati membantu!</p>
+      </div>
+
+      <!-- Info Cards -->
+      <div class="row g-4 mb-5">
+        <div class="col-md-4">
+          <div class="kontak-card">
+            <div class="kontak-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <h6 class="fw-700">Lokasi Utama</h6>
+            <p class="text-muted mt-2 mb-0">Jl. Puputan No. 42, Semarapura,<br>Klungkung, Bali 80711</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="kontak-card">
+            <div class="kontak-icon"><i class="bi bi-whatsapp"></i></div>
+            <h6 class="fw-700">WhatsApp &amp; Telepon</h6>
+            <p class="text-muted mt-2 mb-0">
+              <a href="https://wa.me/628123456789" class="text-decoration-none text-success fw-600">
+                +62 812-3456-789
+              </a><br>Buka 07.00 – 20.00 WITA
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="kontak-card">
+            <div class="kontak-icon"><i class="bi bi-envelope-fill"></i></div>
+            <h6 class="fw-700">Email</h6>
+            <p class="text-muted mt-2 mb-0">
+              <a href="mailto:halo@cendolku.id" class="text-decoration-none fw-600" style="color:var(--hijau);">
+                halo@cendolku.id
+              </a><br>Balasan dalam 24 jam
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form + Map -->
+      <div class="row g-5 align-items-start">
+        <!-- Formulir Pesan -->
+        <div class="col-lg-6">
+          <div class="bg-white p-4 rounded-4 shadow-sm">
+            <h5 class="fw-700 mb-4" style="color:var(--coklat);">Kirim Pesan</h5>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Nama</label>
+                <input type="text" id="k-nama" class="form-control" placeholder="Nama kamu">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" id="k-email" class="form-control" placeholder="email@kamu.com">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Subjek</label>
+                <select id="k-subjek" class="form-select">
+                  <option>Pertanyaan Umum</option>
+                  <option>Keluhan Pesanan</option>
+                  <option>Kerjasama / Partnership</option>
+                  <option>Saran &amp; Masukan</option>
+                  <option>Lainnya</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Pesan</label>
+                <textarea id="k-pesan" class="form-control" rows="4" placeholder="Tulis pesanmu di sini…"></textarea>
+              </div>
+              <div class="col-12">
+                <button class="btn-hijau btn w-100" onclick="kirimPesan()">
+                  <i class="bi bi-send-fill me-2"></i>Kirim Pesan
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map & Jam Buka -->
+        <div class="col-lg-6">
+          <div class="map-frame mb-4" style="height:280px;">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3946.118!2d115.398!3d-8.538!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sSemarapura!5e0!3m2!1sen!2sid!4v1620000000000!5m2!1sen!2sid"
+              width="100%" height="280" style="border:0;" loading="lazy" allowfullscreen>
+            </iframe>
+          </div>
+          <div class="bg-white p-4 rounded-4 shadow-sm">
+            <h6 class="fw-700 mb-3" style="color:var(--coklat);">🕐 Jam Operasional</h6>
+            <table class="table table-sm mb-0">
+              <tbody>
+                <tr>
+                  <td>Senin – Jumat</td>
+                  <td class="text-end fw-600 text-success">07.00 – 20.00</td>
+                </tr>
+                <tr>
+                  <td>Sabtu</td>
+                  <td class="text-end fw-600 text-success">07.00 – 21.00</td>
+                </tr>
+                <tr>
+                  <td>Minggu &amp; Hari Raya</td>
+                  <td class="text-end fw-600 text-success">08.00 – 19.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cabang -->
+      <div class="mt-5">
+        <h4 class="section-title mb-4 text-center">Lokasi <span>Cabang</span></h4>
+        <div class="row g-4">
+          <div class="col-md-3">
+            <div class="kontak-card">
+              <div style="font-size:2rem;">📍</div>
+              <h6 class="fw-700 mt-2">Klungkung (Pusat)</h6>
+              <p class="text-muted small">Jl. Puputan No. 42</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="kontak-card">
+              <div style="font-size:2rem;">📍</div>
+              <h6 class="fw-700 mt-2">Denpasar Timur</h6>
+              <p class="text-muted small">Jl. Hayam Wuruk No. 88</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="kontak-card">
+              <div style="font-size:2rem;">📍</div>
+              <h6 class="fw-700 mt-2">Gianyar</h6>
+              <p class="text-muted small">Jl. Ngurah Rai No. 15</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="kontak-card">
+              <div style="font-size:2rem;">📍</div>
+              <h6 class="fw-700 mt-2">Sanur</h6>
+              <p class="text-muted small">Jl. Danau Tamblingan No. 7</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============  FOOTER  ============ -->
+  <footer>
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-md-4">
+          <div class="brand mb-2">Jungut<span>Fresh</span>Cendol</div>
+          <p style="font-size:.9rem;opacity:.7;line-height:1.7;">
+            Minuman tradisional autentik dari Klungkung, Bali.
+            Dibuat dengan cinta dan bahan pilihan terbaik sejak 1987.
+          </p>
+          <div class="mt-3">
+            <a href="#" class="social-btn"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-btn"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-btn"><i class="bi bi-tiktok"></i></a>
+            <a href="#" class="social-btn"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <p class="fw-700 text-white mb-3">Navigasi</p>
+          <div class="d-flex flex-column gap-2">
+            <a href="index.html">Beranda</a>
+            <a href="menu.html">Menu</a>
+            <a href="about.html">Tentang Kami</a>
+            <a href="kontak.html">Kontak</a>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <p class="fw-700 text-white mb-3">Jam Buka</p>
+          <div style="font-size:.88rem;opacity:.7;line-height:2;">
+            <div>Senin–Jumat: 07.00–20.00</div>
+            <div>Sabtu: 07.00–21.00</div>
+            <div>Minggu: 08.00–19.00</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <p class="fw-700 text-white mb-3">Newsletter</p>
+          <p style="font-size:.88rem;opacity:.7;">Dapatkan promo eksklusif langsung ke emailmu!</p>
+          <div class="input-group mt-2">
+            <input type="email" class="form-control" placeholder="email@kamu.com"
+              style="background:#2a2a2a;border-color:#444;color:#fff;">
+            <button class="btn" style="background:var(--hijau);color:#fff;border-color:var(--hijau);">
+              <i class="bi bi-send"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <hr class="footer-divider" />
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start" style="font-size:.85rem;opacity:.5;">
+          © 2024 CendolKu Bali. All rights reserved.
+        </div>
+        <div class="col-md-6 text-center text-md-end" style="font-size:.85rem;opacity:.5;">
+          Dibuat dengan 💚 di Klungkung, Bali
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast-container">
+    <div id="main-toast" class="toast align-items-center text-white border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toast-msg">Berhasil!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="main.js"></script>
+  <script>
+    function kirimPesan() {
+      const nama = document.getElementById('k-nama').value.trim();
+      const email = document.getElementById('k-email').value.trim();
+      const pesan = document.getElementById('k-pesan').value.trim();
+      if (!nama || !email || !pesan) {
+        showToast('⚠️ Lengkapi semua field!', 'bg-warning text-dark');
+        return;
+      }
+      showToast('✅ Pesan berhasil dikirim! Kami akan segera menghubungi kamu.', 'bg-success');
+      document.getElementById('k-nama').value = '';
+      document.getElementById('k-email').value = '';
+      document.getElementById('k-pesan').value = '';
+    }
+  </script>
+</body>
+
+</html>
